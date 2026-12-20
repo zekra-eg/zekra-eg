@@ -330,12 +330,10 @@
 
         <div class="sent-msg" id="sentMsg" hidden>وصلنا طلبك ✨ هنرد عليك على واتساب أو بالتليفون في أقرب وقت.</div>
 
-        <form class="order-form" id="orderForm" name="order" method="POST" action="https://formsubmit.co/418sodfah@gmail.com" enctype="multipart/form-data">
+        <form class="order-form" id="orderForm" name="order" method="POST" action="https://formspree.io/f/mrpkyeyr">
           <input type="hidden" name="_next" value="https://zekra-eg.github.io/zekra-eg/thanks.html">
           <input type="hidden" name="_subject" value="طلب جديد من موقع ذكرى">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+          <input type="text" name="_gotcha" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <label class="field">الاسم
             <input name="الاسم" type="text" required autocomplete="name" placeholder="اسمك">
@@ -367,13 +365,10 @@
           </label>
           <div class="field">
             <span>صورة توضيحية (اختياري)</span>
-            <label class="file-wrap">
-              <input name="attachment" type="file" accept="image/*" id="orderFile">
-              <span class="file-btn">اختار صورة</span>
-              <span class="file-name" id="fileName">مفيش صورة مختارة</span>
-            </label>
+            <p class="form-note" style="margin:6px 0 0">لو عندك صورة للفكرة اللي عايزها، ابعتها لنا على واتساب بعد ما تبعت الطلب، وهنربطها بطلبك.</p>
           </div>
 
+          <div class="sent-msg" id="sendErr" hidden style="background:#fff3f3;border:1px solid #f3c3c3;color:#8a1f1f">معلش، الطلب مابعتش دلوقتي. جرّب تاني، أو ابعتلنا على واتساب من الزرار اللي تحت وهنستقبل طلبك على طول.</div>
           <button class="btn btn-primary form-submit" type="submit">ابعت الطلب</button>
           <p class="form-note">هنرد عليك على واتساب أو بالتليفون. بياناتك بتوصلنا إحنا بس ومش بتتنشر على الموقع.</p>
         </form>
@@ -622,9 +617,26 @@ document.querySelectorAll("[data-wa]").forEach(function(el){
         if(sec) sec.scrollIntoView({behavior:"smooth", block:"start"});
       });
     }
-    var f=document.getElementById("orderFile");
-    if(f){ f.addEventListener("change", function(){ var n=document.getElementById("fileName");
-      n.textContent = (this.files && this.files[0]) ? this.files[0].name : "مفيش صورة مختارة"; }); }
+    var form=document.getElementById("orderForm");
+    if(form){
+      form.addEventListener("submit", function(e){
+        if(!window.fetch || !window.FormData) return;
+        e.preventDefault();
+        var btn=form.querySelector(".form-submit");
+        var label=btn?btn.textContent:"";
+        if(btn){ btn.disabled=true; btn.textContent="بنبعت الطلب…"; }
+        var ctrl=(window.AbortController?new AbortController():null);
+        var timer=ctrl?setTimeout(function(){ ctrl.abort(); },25000):null;
+        fetch(form.action,{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"},signal:ctrl?ctrl.signal:undefined})
+          .then(function(r){ if(timer)clearTimeout(timer); if(!r.ok) throw new Error("bad status "+r.status);
+            window.location.href="https://zekra-eg.github.io/zekra-eg/thanks.html"; })
+          .catch(function(){ if(timer)clearTimeout(timer);
+            if(btn){ btn.disabled=false; btn.textContent=label; }
+            var err=document.getElementById("sendErr");
+            if(err){ err.hidden=false; err.scrollIntoView({behavior:"smooth",block:"center"}); }
+          });
+      });
+    }
     if(/[?&]sent=1/.test(location.search)){
       var m=document.getElementById("sentMsg");
       if(m) m.hidden=false;
