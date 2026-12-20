@@ -159,15 +159,12 @@
       <div class="grid">
         <article class="card reveal" data-product="museum" data-cat="boxes">
           <div class="card-media">
-            <button class="album-open" type="button" data-album="museum" aria-label="افتح صور متحف الذكريات كلها">
-              <img src="assets/box-lit-v2.webp" alt="بوكس مجسم بإضاءة، جواه أربع براويز ذهبية صغيرة وقاعة ميني بأرضية حمراء وتماثيل صغيرة" loading="lazy" decoding="async" width="900" height="1125">
-              <span class="album-hint">صورتين · دوس تشوفه كله</span>
-            </button>
+            <button class="album-open" type="button" data-product="museum" aria-label="شوف تفاصيل القطعة"><img src="assets/box-lit-v2.webp" alt="بوكس مجسم بإضاءة، جواه أربع براويز ذهبية صغيرة وقاعة ميني بأرضية حمراء وتماثيل صغيرة" loading="lazy" decoding="async" width="900" height="1125"></button>
             <span class="card-tag">بوكسات مجسمة</span>
           </div>
           <div class="card-body">
             <h3 class="card-title">متحف الذكريات</h3>
-            <p class="card-desc">متحف صغير جواه براويز ذهبية وإضاءة وقاعة ميني بكل تفاصيلها، ودوس عليه تشوفه من كل ناحية.</p>
+            <p class="card-desc">متحف صغير جواه براويز ذهبية وإضاءة وقاعة ميني بكل تفاصيلها، ودوس عليه تشوفه قريب.</p>
             <a class="card-link" data-wa data-msg="عايز أطلب: متحف الذكريات" href="#order">اطلب زيها</a>
           </div>
         </article>
@@ -186,7 +183,7 @@
 
         <article class="card reveal" data-product="wedding" data-cat="scrapbooks">
           <div class="card-media">
-            <button class="album-open" type="button" data-album="wedding" aria-label="افتح صور ألبوم فرح كلها">
+            <button class="album-open" type="button" data-product="wedding" aria-label="افتح صور ألبوم فرح كلها">
               <img src="assets/album-cover-v2.webp" alt="غلاف ألبوم فرح أسود بحواف ذهبية، ومكتوب عليه اسمين بالذهبي وقلوب" loading="lazy" decoding="async" width="900" height="1125">
               <span class="album-hint">٩ صفحات · دوس تشوفه كله</span>
             </button>
@@ -213,7 +210,7 @@
 
         <article class="card reveal" data-product="birthday17" data-cat="scrapbooks">
           <div class="card-media">
-            <button class="album-open" type="button" data-album="birthday17" aria-label="افتح صور طقم عيد ميلاد ١٧ كلها">
+            <button class="album-open" type="button" data-product="birthday17" aria-label="افتح صور طقم عيد ميلاد ١٧ كلها">
               <img src="assets/gift-card-v2.webp" alt="كارت هدية أبيض بيتقفل، عليه فيونكات وردي وسيلفر، وبالونات بالرقم ١٧، وقلوب لامعة" loading="lazy" decoding="async" width="900" height="1125">
               <span class="album-hint">صورتين · دوس تشوفه كله</span>
             </button>
@@ -494,7 +491,7 @@ document.querySelectorAll("[data-wa]").forEach(function(el){
 /* ===== عارض صور القطعة: متحف الذكريات / ألبوم الفرح / طقم ١٧ ===== */
 (function(){
   const PRODUCTS = {
-    "museum": {title: "متحف الذكريات", cat: "بوكسات مجسمة", desc: "بوكس خشب بإضاءة جوه، فيه براويز ذهبية صغيرة معلّقة على حيطة مزخرفة، وأرضية على شكل قاعة ميني بموبيليا وتماثيل صغيرة. بيتعمل على المقاس اللي تحبه، وبتحط فيه صورك واسمك.", msg: "متحف الذكريات", pages: ["assets/box-lit-v2.webp", "assets/box-wide-v2.webp"]},
+    "museum": {title: "متحف الذكريات", cat: "بوكسات مجسمة", desc: "بوكس خشب بإضاءة جوه، فيه براويز ذهبية صغيرة معلّقة على حيطة مزخرفة، وأرضية على شكل قاعة ميني بموبيليا وتماثيل صغيرة. بيتعمل على المقاس اللي تحبه، وبتحط فيه صورك واسمك.", msg: "متحف الذكريات", pages: ["assets/box-lit-v2.webp"]},
     "roses": {title: "برواز ورد مجسم", cat: "براويز وصور", desc: "برواز أبيض جواه قلب ورد مجسم بلون أحمر، وحواليه إضاءة دافية. الكلام بالخط العربي والاسم والتاريخ بيتكتبوا على المقاس اللي تطلبه.", msg: "برواز ورد مجسم", pages: ["assets/frame-roses-v2.webp"]},
     "wedding": {title: "ألبوم فرح", cat: "سكرابوك وألبومات", desc: "ألبوم بغلاف أسود وحواف ذهبية، والاسم بالذهبي على الغلاف. جواه ٩ صفحات معمولة بإيد: صور، ورق كرافت، دانتيل، نجوم، ومظاريف صغيرة للكروت. الألبوم بيتفتح صفحة صفحة.", msg: "ألبوم فرح", pages: ["assets/album-cover-v2.webp", "assets/album-white-v2.webp", "assets/album-kraft-v2.webp", "assets/album-gold-v2.webp", "assets/album-lace-v2.webp", "assets/album-flaps-v2.webp", "assets/album-pockets-v2.webp", "assets/album-stars-v2.webp", "assets/album-rounds-v2.webp"]},
     "calendar": {title: "برواز تقويم بعيد ميلاد", cat: "براويز وصور", desc: "برواز خشب جواه تقويم الشهر اللي اتولد فيه، وصف صور، وإهداء مكتوب. التاريخ والاسم بيتغيروا على المقاس اللي تحبه.", msg: "برواز تقويم بعيد ميلاد", pages: ["assets/frame-calendar-v2.webp"]},
